@@ -82,11 +82,20 @@ class _SessionTile extends StatelessWidget {
     final dateFmt = DateFormat('dd MMM yyyy');
     final timeFmt = DateFormat('HH:mm:ss');
 
+    // The active tile always sits on a light-green background, so its text
+    // and icons need fixed dark-green tones for contrast — relying on the
+    // theme's default (brightness-dependent) colors makes them unreadable
+    // in dark mode.
+    final isActive = session.isActive;
+    final primaryTextColor = isActive ? Colors.green.shade900 : null;
+    final secondaryTextColor =
+        isActive ? Colors.green.shade800 : cs.onSurfaceVariant;
+    final chevronColor = isActive ? Colors.green.shade700 : cs.onSurface;
+
     return Card(
       elevation: 0,
       margin: const EdgeInsets.only(bottom: 10),
-      color:
-          session.isActive ? Colors.green.shade50 : cs.surfaceContainerHighest,
+      color: isActive ? Colors.green.shade50 : cs.surfaceContainerHighest,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
@@ -106,7 +115,7 @@ class _SessionTile extends StatelessWidget {
                 margin: const EdgeInsets.only(right: 14, top: 2),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: session.isActive ? Colors.green : cs.primary,
+                  color: isActive ? Colors.green : cs.primary,
                 ),
               ),
               Expanded(
@@ -120,15 +129,16 @@ class _SessionTile extends StatelessWidget {
                           style:
                               Theme.of(context).textTheme.titleSmall?.copyWith(
                                     fontWeight: FontWeight.bold,
+                                    color: primaryTextColor,
                                   ),
                         ),
-                        if (session.isActive) ...[
+                        if (isActive) ...[
                           const SizedBox(width: 8),
                           Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
-                              color: Colors.green,
+                              color: Colors.green.shade700,
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: const Text(
@@ -147,7 +157,10 @@ class _SessionTile extends StatelessWidget {
                       '${timeFmt.format(session.startTime)}'
                       '  →  '
                       '${session.endTime != null ? timeFmt.format(session.endTime!) : 'ongoing'}',
-                      style: Theme.of(context).textTheme.bodySmall,
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodySmall
+                          ?.copyWith(color: secondaryTextColor),
                     ),
                     const SizedBox(height: 4),
                     Text(
@@ -155,12 +168,12 @@ class _SessionTile extends StatelessWidget {
                       style: Theme.of(context)
                           .textTheme
                           .bodySmall
-                          ?.copyWith(color: cs.onSurfaceVariant),
+                          ?.copyWith(color: secondaryTextColor),
                     ),
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right_rounded),
+              Icon(Icons.chevron_right_rounded, color: chevronColor),
             ],
           ),
         ),

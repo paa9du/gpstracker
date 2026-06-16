@@ -9,6 +9,11 @@ void main() async {
   // Open the SQLite database before anything else.
   await DatabaseService.instance.database;
 
+  // Register the cross-isolate port so sendDataToMain() from the
+  // background task handler actually reaches addTaskDataCallback
+  // listeners in the UI isolate.
+  FlutterForegroundTask.initCommunicationPort();
+
   // Configure the foreground service options.
   // Actual start/stop is handled in LocationService.
   FlutterForegroundTask.init(
