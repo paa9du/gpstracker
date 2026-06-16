@@ -27,7 +27,7 @@ import UIKit
         // ── Battery platform channel ──────────────────────────────────────
         let batteryChannel = FlutterMethodChannel(
             name: "com.example.gps_tracking/battery",
-            binaryMessenger: engineBridge.binaryMessenger
+            binaryMessenger: engineBridge.applicationRegistrar.messenger()
         )
 
         batteryChannel.setMethodCallHandler { (call, result) in
